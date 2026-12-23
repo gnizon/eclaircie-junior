@@ -9,10 +9,15 @@
 :root{--bg:#0F2138;--card:#17324f;--txt:#FFFFFF;--muted:#C9D6E3;--j:#FFD23F;--m:#FF4D8D;--c:#29C5F6;--l:#C6F432;--k:#FF8A5B}
 *{box-sizing:border-box}
 body{margin:0;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' fill='%23FFD23F'%3E%3Cpath fill-opacity='0.95' d='M40 42.519999999999996 Q40 50 47.480000000000004 50 Q40 50 40 57.480000000000004 Q40 50 32.519999999999996 50 Q40 50 40 42.519999999999996 Z'/%3E%3Cpath fill-opacity='0.7' d='M150 22.72 Q150 28 155.28 28 Q150 28 150 33.28 Q150 28 144.72 28 Q150 28 150 22.72 Z'/%3E%3Cpath fill-opacity='0.85' d='M245 88.4 Q245 95 251.6 95 Q245 95 245 101.6 Q245 95 238.4 95 Q245 95 245 88.4 Z'/%3E%3Cpath fill-opacity='0.6' d='M95 155.16 Q95 160 99.84 160 Q95 160 95 164.84 Q95 160 90.16 160 Q95 160 95 155.16 Z'/%3E%3Cpath fill-opacity='0.9' d='M205 207.96 Q205 215 212.04 215 Q205 215 205 222.04 Q205 215 197.96 215 Q205 215 205 207.96 Z'/%3E%3Cpath fill-opacity='0.65' d='M60 245.6 Q60 250 64.4 250 Q60 250 60 254.4 Q60 250 55.6 250 Q60 250 60 245.6 Z'/%3E%3Cpath fill-opacity='0.75' d='M270 259.28 Q270 265 275.72 265 Q270 265 270 270.72 Q270 265 264.28 265 Q270 265 270 259.28 Z'/%3E%3C/svg%3E"),radial-gradient(ellipse 75% 45% at 10% 20%,rgba(255,255,255,.16),transparent 70%),radial-gradient(ellipse 65% 40% at 92% 62%,rgba(255,255,255,.13),transparent 70%),radial-gradient(ellipse 85% 35% at 40% 100%,rgba(255,255,255,.15),transparent 70%);background-size:300px 300px,auto,auto,auto;background-repeat:repeat,no-repeat,no-repeat,no-repeat;background-attachment:fixed;color:var(--txt);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:2px solid #26476b;flex-wrap:wrap}
+header{border-bottom:2px solid #26476b}
+.haut{display:flex;align-items:center;gap:12px;padding:16px 20px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
 header h1{font-size:1.5rem;margin:0;flex:1}
 header a{color:var(--txt);text-decoration:none}
-main{max-width:840px;margin:0 auto;padding:20px}
+main{max-width:1100px;margin:0 auto;padding:20px;text-align:left}
+p{text-wrap:pretty;hyphens:manual}
+.info{font-weight:700;color:var(--j);border-bottom:2px dotted var(--j);cursor:help;position:relative;outline:none}
+.info::after{content:attr(data-def);position:absolute;left:0;bottom:calc(100% + 8px);width:min(300px,80vw);background:#0a1a2e;color:#fff;border:2px solid var(--j);padding:8px 10px;border-radius:10px;font-size:.95rem;font-weight:400;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .15s;z-index:10}
+.info:hover::after,.info:focus::after{opacity:1}
 h2{font-size:1.6rem;color:var(--j);margin:8px 0 4px}
 h3{font-size:1.15rem;margin:0 0 8px;color:var(--l)}
 p{margin:8px 0}
@@ -50,9 +55,11 @@ footer a{color:var(--c)}
 </head>
 <body>
 <header>
+<div class="haut">
   <svg class="etoile" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 25,15 39,15 28,24 32,38 20,30 8,38 12,24 1,15 15,15" fill="#FFD23F"/></svg>
   <h1><a href="#/accueil">Éclaircie junior</a></h1>
-  <a class="secondaire" href="#/accueil">Sommaire</a>
+  <a class="principal" href="#/accueil">Accueil</a>
+</div>
 </header>
 <main id="app" aria-live="polite"></main>
 <footer>
@@ -314,6 +321,51 @@ function accueil(){
   return h;
 }
 
+const GLOSSAIRE = {
+  "intelligence artificielle": "Un programme qui réussit une tâche qui demande normalement de l'intelligence humaine, comme reconnaître une voix.",
+  "IA": "Abréviation de intelligence artificielle.",
+  "algorithme": "Une suite d'étapes précises, dans un ordre donné, qui transforme des données en résultat.",
+  "données": "Les informations qu'on donne à un programme : des nombres, des mots, des images.",
+  "étiquette": "La bonne réponse connue pour un exemple, par exemple « spam » pour un message de publicité.",
+  "modèle": "Le résultat de l'apprentissage : une sorte de règle qui transforme une information en réponse.",
+  "réglage": "Une valeur que la machine ajuste pendant l'apprentissage pour mieux répondre.",
+  "seuil": "La limite à partir de laquelle la machine change sa réponse.",
+  "faux positif": "Une fausse alerte : la machine dit oui alors que la bonne réponse est non.",
+  "faux négatif": "Un oubli : la machine dit non alors que la bonne réponse est oui.",
+  "neurone artificiel": "Une petite unité de calcul qui reçoit des nombres, les additionne et décide de transmettre le résultat.",
+  "poids": "Un nombre qui donne plus ou moins d'importance à une information dans un calcul.",
+  "pixel": "Le plus petit carré d'une image numérique. Chaque pixel a une couleur.",
+  "biais": "Une erreur qui revient toujours dans le même sens, souvent parce que les données sont déséquilibrées.",
+  "surapprentissage": "Quand la machine apprend les exemples par cœur au lieu de la règle, et se trompe sur les nouveaux.",
+  "deepfake": "Une vidéo ou une voix truquée, dans laquelle une personne est remplacée par une autre.",
+  "hallucination": "Une réponse inventée par une IA, qui semble pourtant vraie.",
+  "recommandation": "Une suggestion de contenu, comme une vidéo ou une chanson, choisie pour plaire à quelqu'un.",
+  "signal": "Le son transformé en une suite de nombres, pour que la machine puisse l'analyser."
+};
+
+/* Premier emploi de chaque mot clé dans un module : mis en gras, avec sa définition au survol ou au toucher */
+function enrichir(paragraphes){
+  const vus = new Set();
+  const liste = Object.keys(GLOSSAIRE).sort((a, b) => b.length - a.length);
+  return paragraphes.map(p => {
+    let s = p;
+    const trouves = [];
+    for (const t of liste) {
+      if (vus.has(t)) continue;
+      const motif = new RegExp('(^|[^\\p{L}\\p{N}])(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![\\p{L}\\p{N}])', 'iu');
+      const r = s.match(motif);
+      if (!r) continue;
+      vus.add(t);
+      trouves.push({t: t, txt: r[2]});
+      s = s.replace(motif, (_, avant) => avant + '\u0001' + (trouves.length - 1) + '\u0002');
+    }
+    return echapper(s).replace(/\u0001(\d+)\u0002/g, (_, i) => {
+      const x = trouves[Number(i)];
+      return `<span class="info" tabindex="0" data-def="${echapper(GLOSSAIRE[x.t]).replace(/"/g, '&quot;')}">${echapper(x.txt)}</span>`;
+    });
+  });
+}
+
 function page(id){
   const idx = MODULES.findIndex(m => m.id === id);
   if (idx < 0) return accueil();
@@ -322,14 +374,14 @@ function page(id){
   let h = `<p class="fil" style="color:${b.couleur}">Module ${m.id} sur ${MODULES.length} · ${b.nom}</p>`;
   h += `<h2>${echapper(m.titre)}</h2><p class="question">${echapper(m.question)}</p>`;
   h += `<div class="illus">${m.svg}</div>`;
-  h += `<div class="section">${m.texte.map(p => `<p>${echapper(p)}</p>`).join('')}</div>`;
+  h += `<div class="section">${enrichir(m.texte).map(p => `<p>${p}</p>`).join('')}</div>`;
   h += `<div class="section"><h3>À toi de jouer</h3>${activite(m)}</div>`;
   h += `<div class="section"><h3>Le piège à éviter</h3><p>${echapper(m.piege)}</p></div>`;
   h += `<div class="section"><h3>Quiz</h3>${quiz(m)}</div>`;
   h += `<div class="animateur"><strong>Pour l'animateur</strong><br>Durée : ${echapper(m.animateur.duree)}<br>Matériel : ${echapper(m.animateur.materiel)}<br>Point à faire passer : ${echapper(m.animateur.point)}<br>Question pour lancer la discussion : ${echapper(m.animateur.question)}</div>`;
   const prev = idx > 0 ? `<a class="secondaire" href="#/m/${MODULES[idx-1].id}">← Module précédent</a>` : '<span></span>';
   const next = idx < MODULES.length - 1 ? `<a class="principal" href="#/m/${MODULES[idx+1].id}">Module suivant →</a>` : `<a class="principal" href="#/accueil">Retour au sommaire</a>`;
-  h += `<nav class="pages">${prev}${next}</nav>`;
+  h += `<nav class="pages">${prev}<a class="secondaire" href="#/accueil">Accueil</a>${next}</nav>`;
   return h;
 }
 
