@@ -37,6 +37,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--j);outline-offset:2
 .question{font-size:1.15rem;font-weight:600;color:var(--l)}
 .choix button{display:block;width:100%;text-align:left;margin:6px 0;background:#10263f;color:#fff;border:2px solid #355a7d;border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}
 .choix button:disabled{cursor:default}
+.pile{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;padding:8px;border:2px dashed #4b6b8c;border-radius:12px;margin:10px 0}
+.carte-tri{background:#1d4168;border:2px solid #355a7d;border-radius:10px;padding:8px 10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;max-width:100%;display:flex;flex-direction:column;gap:6px}
+.carte-tri span{font-weight:600}
+.carte-tri small{color:var(--muted)}
+.carte-tri.bonne-place{border-color:#7CFC9A}
+.carte-tri.mauvaise-place{border-color:#FF8A8A}
+.carte-tri.source{opacity:.35}
+.boutons-tri button{background:#10263f;color:#fff;border:2px solid #355a7d;border-radius:8px;padding:6px 10px;font:inherit;font-size:.9rem;cursor:pointer;margin:4px 6px 0 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
+.case{background:#10263f;border:2px dashed #355a7d;border-radius:12px;padding:8px;min-height:120px}
+.case.survol{border-color:var(--j);background:#17324f}
+.case .contenu{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.defi-ligne{border-bottom:1px dashed #26476b;padding:10px 0}
+.fantome{position:fixed;pointer-events:none;opacity:.95;z-index:50;box-shadow:0 10px 24px rgba(0,0,0,.45);cursor:grabbing;margin:0}
 .bonne{border-color:#7CFC9A !important}
 .fausse{border-color:#FF8A8A !important}
 .retour{font-weight:600;margin-top:6px}
@@ -103,7 +117,7 @@ const MODULES = [
 {id:3, bloc:"A", titre:"Une IA apprend avec des exemples", question:"Comment une IA apprend-elle à reconnaître quelque chose ?",
  svg:`<svg viewBox='0 0 440 236' role='img' aria-label='Des exemples étiquetés servent à apprendre une règle, puis à répondre pour un nouvel exemple'><text x='20' y='22' font-family='sans-serif' font-size='14' fill='#FFD23F' text-anchor='start' font-weight='700'>Des exemples étiquetés, une règle apprise</text><text x='120' y='44' font-family='sans-serif' font-size='13' fill='#C9D6E3' text-anchor='middle'>Exemples avec étiquette</text><rect x='10' y='54' width='220' height='38' rx='10' fill='#17324f' stroke='#355a7d' stroke-width='2'/><text x='22' y='78' font-family='sans-serif' font-size='13' fill='#FFFFFF' text-anchor='start'>vole · plumes</text><rect x='140' y='62' width='84' height='22' rx='11' fill='#FFD23F'/><text x='182' y='77' font-family='sans-serif' font-size='13' fill='#0F2138' text-anchor='middle' font-weight='700'>oiseau</text><rect x='10' y='98' width='220' height='38' rx='10' fill='#17324f' stroke='#355a7d' stroke-width='2'/><text x='22' y='122' font-family='sans-serif' font-size='13' fill='#FFFFFF' text-anchor='start'>nage · écailles</text><rect x='140' y='106' width='84' height='22' rx='11' fill='#29C5F6'/><text x='182' y='121' font-family='sans-serif' font-size='13' fill='#0F2138' text-anchor='middle' font-weight='700'>poisson</text><rect x='10' y='142' width='220' height='38' rx='10' fill='#17324f' stroke='#355a7d' stroke-width='2'/><text x='22' y='166' font-family='sans-serif' font-size='13' fill='#FFFFFF' text-anchor='start'>marche · poils</text><rect x='140' y='150' width='84' height='22' rx='11' fill='#C6F432'/><text x='182' y='165' font-family='sans-serif' font-size='13' fill='#0F2138' text-anchor='middle' font-weight='700'>mammifère</text><defs><marker id='a3' markerWidth='10' markerHeight='10' refX='9' refY='5' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#FFFFFF'/></marker></defs><line x1='240' y1='130' x2='284' y2='130' stroke='#FFFFFF' stroke-width='2' marker-end='url(#a3)'/><text x='262' y='120' font-family='sans-serif' font-size='13' fill='#C9D6E3' text-anchor='middle'>apprend</text><rect x='290' y='56' width='140' height='120' rx='12' fill='#10263f' stroke='#29C5F6' stroke-width='2'/><text x='360' y='80' font-family='sans-serif' font-size='13' fill='#29C5F6' text-anchor='middle' font-weight='700'>Règle apprise</text><text x='302' y='106' font-family='sans-serif' font-size='13' fill='#FFFFFF' text-anchor='start'>plumes → oiseau</text><text x='302' y='130' font-family='sans-serif' font-size='13' fill='#FFFFFF' text-anchor='start'>écailles → poisson</text><text x='302' y='154' font-family='sans-serif' font-size='13' fill='#FFFFFF' text-anchor='start'>poils → mammifère</text><rect x='10' y='190' width='420' height='34' rx='10' fill='#17324f' stroke='#FF8A5B' stroke-width='2'/><text x='220' y='212' font-family='sans-serif' font-size='13' fill='#FFFFFF' text-anchor='middle'>Nouvel animal : vole, sans plumes. Quelle étiquette ?</text></svg>`,
  texte:["Pour apprendre à reconnaître quelque chose, on montre à la machine beaucoup d'exemples, et pour chacun on donne la bonne réponse. Cette réponse s'appelle une étiquette : une banane est étiquetée « fruit », une carotte « légume ».", "À partir de ces exemples, la machine cherche ce que les objets d'une même étiquette ont en commun : la forme, la couleur, la taille, la façon de se déplacer. Elle en tire une règle, qu'elle appliquera ensuite à des objets qu'elle n'a jamais vus.", "La règle ne vaut jamais plus que les exemples. Si les étiquettes sont fausses, ou si les exemples ne couvrent qu'une partie des cas, la machine apprend une règle fausse, et elle se trompe avec beaucoup d'assurance."],
- activite:{type:"devine", consigne:"Une IA a vu trois exemples : pigeon (vole, oiseau), moineau (vole, oiseau), poisson (nage, pas oiseau). On lui montre une chauve-souris, qui vole. Que va-t-elle probablement répondre ?", options:["Poisson","Oiseau","Mammifère"], bonne:1, expl:"Elle n'a retenu que « vole = oiseau ». La chauve-souris vole, mais ce n'est pas un oiseau : il manquait des exemples."},
+ activite:{type:"defi", consigne:"Une machine a appris avec trois exemples : un pigeon et un moineau, qui volent et ont des plumes, et un poisson, qui nage. Elle en a retenu une règle : « si ça vole, c'est un oiseau ». Pour chaque animal, choisissez la réponse, puis regardez celle de la machine.", categories:["Oiseau","Pas un oiseau"], items:[{t:"Un colibri",indice:"vole, a des plumes",c:0,machine:0},{t:"Une chauve-souris",indice:"vole, n'a pas de plumes",c:1,machine:0},{t:"Un manchot",indice:"ne vole pas, a des plumes",c:0,machine:1},{t:"Un saumon",indice:"nage, n'a pas de plumes",c:1,machine:1}], explication:"La machine n'a vu que des animaux qui volent et qui sont des oiseaux. Elle a donc retenu « vole = oiseau ». Elle se trompe sur la chauve-souris, qui vole sans être un oiseau, et sur le manchot, qui ne vole pas mais en est un. Il faut des exemples plus variés, et une règle qui tienne compte de plusieurs critères."},
  piege:"Si les étiquettes sont fausses, la machine apprend de fausses règles.",
  quiz:[
   {q:"Que désigne une étiquette dans l'apprentissage ?", options:["La marque du logiciel","Le nom de l'ordinateur","La bonne réponse associée à un exemple"], bonne:2, expl:"L'étiquette est la réponse attendue, donnée avec chaque exemple."},
@@ -392,6 +406,7 @@ function activite(m){
   if (a.type === "tri") return tri(m, a);
   if (a.type === "curseur") return curseurHtml(m, a);
   if (a.type === "devine") return devine(m, a);
+  if (a.type === "defi") return defi(m, a);
   if (a.type === "coche") return coche(m, a);
   return "";
 }
@@ -429,26 +444,95 @@ function ordreReset(id){ etat[id].act = {choisis: []}; rendre(); }
 
 function tri(m, a){
   const s = etat[m.id].act; s.rep = s.rep || {};
-  let h = `<p>${echapper(a.consigne)}</p><div class="zone-tri">`;
+  const fini = Object.keys(s.rep).length === a.items.length;
+  let h = `<p>${echapper(a.consigne)}</p>`;
+  h += `<p class="petit">Glissez chaque carte dans la case qui lui correspond. Sur téléphone aussi, vous pouvez la déplacer du doigt, ou choisir avec les boutons sous la carte.</p>`;
+  h += `<div class="zone-tri"><div class="pile">`;
   a.items.forEach((it, i) => {
-    const r = s.rep[i];
-    h += `<p><strong>${echapper(it.t)}</strong></p><div class="boutons">`;
-    a.categories.forEach((c, k) => {
-      h += `<button ${r !== undefined ? 'disabled' : ''} onclick="triRep(${m.id},${i},${k})">${echapper(c)}</button>`;
-    });
-    h += '</div>';
-    if (r !== undefined) {
-      h += `<p class="retour" aria-live="polite">${r === it.c ? 'Bonne réponse.' : 'Ce n\'est pas ça : réponse « ' + echapper(a.categories[it.c]) + ' ».'}</p>`;
-    }
+    if (s.rep[i] !== undefined) return;
+    h += `<div class="carte-tri" onpointerdown="triDebut(event,${m.id},${i})"><span>${echapper(it.t)}</span><div class="boutons-tri">`;
+    a.categories.forEach((c, k) => { h += `<button onclick="triRep(${m.id},${i},${k})">${echapper(c)}</button>`; });
+    h += `</div></div>`;
   });
-  if (Object.keys(s.rep).length === a.items.length) {
-    const bonnes = a.items.filter((it,i) => s.rep[i] === it.c).length;
+  h += `</div><div class="cases">`;
+  a.categories.forEach((c, k) => {
+    h += `<div class="case" data-k="${k}"><strong>${echapper(c)}</strong><div class="contenu">`;
+    a.items.forEach((it, i) => {
+      if (s.rep[i] !== k) return;
+      const ok = k === it.c;
+      h += `<div class="carte-tri ${ok ? 'bonne-place' : 'mauvaise-place'}"><span>${echapper(it.t)}</span><small>${ok ? 'Bonne réponse.' : 'Ce n\'est pas ça : réponse « ' + echapper(a.categories[it.c]) + ' ».'}</small></div>`;
+    });
+    h += `</div></div>`;
+  });
+  h += `</div>`;
+  if (fini) {
+    const bonnes = a.items.filter((it, i) => s.rep[i] === it.c).length;
     h += `<p class="retour">Bilan : ${bonnes} bonne(s) réponse(s) sur ${a.items.length}.</p><button class="secondaire" onclick="triReset(${m.id})">Recommencer</button>`;
   }
   return h + '</div>';
 }
 function triRep(id, i, k){ const s = etat[id].act; s.rep = s.rep || {}; if (s.rep[i] === undefined) s.rep[i] = k; rendre(); }
 function triReset(id){ etat[id].act = {rep: {}}; rendre(); }
+
+/* Défi contre la machine : l'enfant répond, puis compare avec la règle apprise par la machine */
+function defi(m, a){
+  const s = etat[m.id].act; s.rep = s.rep || {};
+  const fini = Object.keys(s.rep).length === a.items.length;
+  let h = `<p>${echapper(a.consigne)}</p><div class="zone-tri">`;
+  a.items.forEach((it, i) => {
+    const r = s.rep[i];
+    h += `<div class="defi-ligne"><p><strong>${echapper(it.t)}</strong> <span class="petit">(${echapper(it.indice)})</span></p><div class="boutons-tri">`;
+    a.categories.forEach((c, k) => { h += `<button ${r !== undefined ? 'disabled' : ''} onclick="defiRep(${m.id},${i},${k})">${echapper(c)}</button>`; });
+    h += `</div>`;
+    if (r !== undefined) {
+      h += `<p class="retour" aria-live="polite">Vous : ${echapper(a.categories[r])}. La machine : ${echapper(a.categories[it.machine])}. Bonne réponse : ${echapper(a.categories[it.c])}.</p>`;
+    }
+    h += `</div>`;
+  });
+  if (fini) {
+    const vous = a.items.filter((it, i) => s.rep[i] === it.c).length;
+    const machine = a.items.filter(it => it.machine === it.c).length;
+    h += `<p class="retour">Bilan : vous avez eu ${vous} bonne(s) réponse(s) sur ${a.items.length}, la machine ${machine}.</p><p>${echapper(a.explication)}</p><button class="secondaire" onclick="defiReset(${m.id})">Recommencer</button>`;
+  }
+  return h + '</div>';
+}
+function defiRep(id, i, k){ const s = etat[id].act; s.rep = s.rep || {}; if (s.rep[i] === undefined) s.rep[i] = k; rendre(); }
+function defiReset(id){ etat[id].act = {rep: {}}; rendre(); }
+
+/* Glisser-déposer : souris, stylet et doigt (pointer events) */
+let glisse = null;
+function triDebut(e, id, i){
+  if (e.target.closest('button')) return;
+  if (e.button !== undefined && e.button !== 0) return;
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const f = el.cloneNode(true);
+  f.classList.add('fantome');
+  f.style.width = r.width + 'px';
+  document.body.appendChild(f);
+  glisse = {id, i, f, src: el, dx: e.clientX - r.left, dy: e.clientY - r.top};
+  el.classList.add('source');
+  placerFantome(e);
+  e.preventDefault();
+}
+function placerFantome(e){
+  glisse.f.style.left = (e.clientX - glisse.dx) + 'px';
+  glisse.f.style.top = (e.clientY - glisse.dy) + 'px';
+  const z = document.elementFromPoint(e.clientX, e.clientY)?.closest('.case');
+  document.querySelectorAll('.case.survol').forEach(x => x.classList.remove('survol'));
+  if (z) z.classList.add('survol');
+}
+document.addEventListener('pointermove', e => { if (glisse) placerFantome(e); });
+function triFin(e, annule){
+  if (!glisse) return;
+  const g = glisse; glisse = null;
+  g.f.remove();
+  const z = annule ? null : document.elementFromPoint(e.clientX, e.clientY)?.closest('.case');
+  if (z) triRep(g.id, g.i, Number(z.dataset.k));
+  else rendre();
+}
+document.addEventListener('pointerup', e => triFin(e, false));
+document.addEventListener('pointercancel', e => triFin(e, true));
 
 function curseurHtml(m, a){
   const v = etat[m.id].act.seuil !== undefined ? etat[m.id].act.seuil : 5;
